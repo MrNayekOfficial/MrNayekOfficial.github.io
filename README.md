@@ -1,56 +1,88 @@
-# Biswajit Nayek — Neural Portfolio
+# Biswajit Nayek — Portfolio
 
-A custom space-tech portfolio: a WebGL "neural core", scroll-driven motion, an interactive three-orbit identity system and real GitHub projects — built as a static site for GitHub Pages.
+A single-page portfolio for a full-stack developer and Computer Science student, built as a fast static site. The visual language is a mission-control HUD: a WebGL neural core, scroll-driven navigation, a telemetry-style project log and an interactive skill radar.
 
-![stack](https://img.shields.io/badge/React-19-61dafb) ![three](https://img.shields.io/badge/Three.js-r187-050505) ![motion](https://img.shields.io/badge/Framer_Motion-14-0055ff) ![vite](https://img.shields.io/badge/Vite-8-646cff)
+**Live site:** https://mrnayekofficial.github.io/
+**Résumé:** [`public/resume.pdf`](public/resume.pdf)
 
-## What makes it different
+![Portfolio preview](public/og-image.jpg)
 
-- **Neural Core** — a custom Three.js humanoid AI head with orbiting rings, cursor parallax, scroll response, rising data streams, drag-to-rotate and click-to-pulse, code-split into its own lazy chunk.
-- **Three Orbits, One Mind** — an interactive SVG orbital map explaining why `MrNayekOfficial`, `TheAdminOne` and `TheFriendOfficial` exist. Click a node or tab; GitHub stats sync live when available.
-- **Interactive Skill Radar** — hover, tap or focus a node to inspect a capability; distance from the centre reflects depth of practice.
-- **Build Protocol** — a three-phase narrative (Observe → Architect → Ship) with animated spine and phase chips.
-- **Live Signal Feed** — a terminal-style window into public GitHub events across all three accounts, with orbit filters, pulse bars and a cached snapshot when the API is rate-limited.
-- **HUD visual language** — telemetry panels, scanlines, noise, corner brackets, terminal contact form, custom cursor and magnetic buttons.
-- **Motion system** — preloader, kinetic hero typewriter, scroll progress, reveal animations, animated counters/rings, 3D tilt project cards, journey timeline and Lenis smooth scrolling.
-- **Responsive from phone to TV** — fluid type, tablet/landscape layouts, ultrawide display rules and safe, readable tap targets.
-- **Accessible fallbacks** — reduced-motion mode and non-WebGL CSS visual fallback.
-- **Static** — no backend; the contact form opens the visitor's email app with a pre-filled message.
+## What is in here
 
-## Project structure
+- **WebGL neural core** — a Three.js scene with orbit rings, cursor parallax, drag-to-rotate and click-to-pulse. It is code-split into its own lazy chunk and skipped entirely on small screens, low-memory devices and `prefers-reduced-motion`.
+- **Data-driven content** — every section reads from [`src/data/cosmos.js`](src/data/cosmos.js). Changing a project, link or skill is a one-file edit.
+- **Four real case studies** — Matir Sona, Amarargarh High School, Nayek's Kitchen and `termux-proot-manager`, each with source, live link and a screenshot.
+- **Live GitHub activity** — public events across three accounts, with a curated snapshot when the unauthenticated API is rate-limited.
+- **Accessibility work** — skip link, visible focus rings, 24px+ tap targets, WCAG AA text contrast, reduced-motion paths, non-WebGL fallback and labelled interactive diagrams.
+- **Verified links in CI** — `npm run check:links` fails the build if a published URL or local asset stops resolving.
+
+## Stack
+
+React 19 · Vite 8 · Three.js · React Three Fiber · Framer Motion · Lenis · hand-written CSS
+
+No backend, no analytics, no tracking. The contact form opens a pre-filled email draft.
+
+## Structure
 
 ```text
 portfolio/
-  src/
-    data/cosmos.js          # ALL content: profile, orbits, projects, skills, protocol, signal, journey
-    lib/scroll.js           # smooth section navigation
-    components/             # Hero, Scene, IdentitySystem, Skills, TechRadar, BuildProtocol, SignalFeed, etc.
-    App.jsx                 # page assembly + Lenis + active section tracking
-    index.css               # space-tech design system, animations, responsive rules
-  .github/workflows/deploy.yml
-  index.html
-  vite.config.js            # base: './' so it works on any Pages URL
+├─ src/
+│  ├─ data/cosmos.js        # single source of truth: profile, accounts, projects, skills, journey
+│  ├─ components/           # Hero, Scene, IdentitySystem, Skills, TechRadar, Projects, …
+│  ├─ lib/                  # assets, scroll, audio, skill bands
+│  ├─ App.jsx               # page assembly, Lenis, active-section tracking
+│  └─ index.css             # design tokens, layout, animation, responsive rules
+├─ public/                  # résumé, OG image, project screenshots, robots.txt, sitemap.xml
+├─ resume/resume.html       # print-ready résumé source (A4)
+├─ scripts/check-links.mjs  # CI link + asset checker
+├─ scripts/build-resume.mjs # renders resume/resume.html → public/resume.pdf
+├─ src/data/cosmos.test.js  # content and asset integrity tests
+└─ .github/workflows/deploy.yml
 ```
-
-## Edit your info
-
-Open **`src/data/cosmos.js`**. Every section reads from this one file: profile, three GitHub identities, projects, skills, certifications and journey entries. GitHub counts sync from the public API at runtime; if the API is unavailable, the curated snapshot remains visible.
 
 ## Run locally
 
 ```bash
-npm install
-npm run dev      # http://localhost:5173
+npm ci
+npm run dev       # http://localhost:5173
 npm run lint
-npm run build    # outputs static site to dist/
+npm run test      # content + asset integrity
+npm run build     # static output in dist/
 npm run preview
 ```
 
-## Deploy to GitHub Pages
+Node `^20.19 || >=22.12` is required by Vite 8. The repo pins Node 22 in `.nvmrc` and CI.
 
-1. Create a public repo, e.g. `MrNayekOfficial.github.io` (username site) or `portfolio` (project site).
-2. Push this folder to `main`.
-3. In repo **Settings → Pages → Build and deployment**, choose **Source: GitHub Actions**.
-4. `.github/workflows/deploy.yml` builds and publishes automatically on every push.
+### Rebuilding the résumé
 
-The site then lives at `https://MrNayekOfficial.github.io/` (or `/portfolio` for a project repo).
+`public/resume.pdf` is generated from [`resume/resume.html`](resume/resume.html):
+
+```bash
+CHROME_PATH=/path/to/chrome npm run resume
+```
+
+`playwright-core` uses an existing Chrome/Chromium instead of downloading one. Keep the content in the HTML and the PDF in sync; the test suite checks that the PDF exists.
+
+## Editing content
+
+Open `src/data/cosmos.js`. The test suite enforces the rules that matter:
+
+- every project links to a repository, not a profile;
+- the `account` on a project matches the owner in its GitHub URL;
+- every screenshot and the résumé exist in `public/`;
+- every nav id matches a rendered section;
+- no private contact data is published.
+
+Run `npm run test` after editing.
+
+## Deploy
+
+The included workflow publishes to GitHub Pages on every push to `main`:
+
+1. Push the repository to GitHub.
+2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+3. The workflow lints, tests, checks every published link and builds before deploying.
+
+## License
+
+[MIT](LICENSE) — the code is free to learn from. The written content, photographs and résumé are © Biswajit Nayek.
