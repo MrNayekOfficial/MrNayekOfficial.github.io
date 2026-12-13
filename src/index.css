@@ -1249,7 +1249,7 @@ img {
 
 .neural-panel { padding: 26px; }
 
-.neural-panel h4 {
+.neural-panel h3 {
   margin: 0 0 6px;
   font-family: var(--font-mono);
   font-size: 10px;

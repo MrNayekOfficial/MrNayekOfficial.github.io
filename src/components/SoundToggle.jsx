@@ -48,7 +48,7 @@ export default function SoundToggle() {
       className={`sound-toggle${on ? ' on' : ''}`}
       onClick={toggle}
       aria-pressed={on}
-      aria-label={on ? 'Turn sound off' : 'Turn sound on'}
+      aria-label={on ? 'SOUND ON — turn sound off' : 'SOUND OFF — turn sound on'}
       title={on ? 'SOUNDTRACK: ON' : 'SOUNDTRACK: OFF'}
     >
       <Icon name={on ? 'volume' : 'volumeOff'} size={14} />

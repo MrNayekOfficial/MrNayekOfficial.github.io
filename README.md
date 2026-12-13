@@ -20,7 +20,7 @@ A single-page portfolio for a full-stack developer and Computer Science student,
 
 React 19 · Vite 8 · Three.js · React Three Fiber · Framer Motion · Lenis · hand-written CSS
 
-No backend, no analytics, no tracking. The contact form opens a pre-filled email draft.
+Fonts (Inter, Space Grotesk, IBM Plex Mono) are self-hosted through Fontsource — no Google Fonts request at runtime. No backend, no analytics, no tracking. The contact form opens a pre-filled email draft.
 
 ## Structure
 

@@ -154,7 +154,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <button className="hero-scroll" onClick={() => scrollToId('about')} aria-label="Scroll to the next section" style={{ background: 'none', border: 0 }}>
+      <button className="hero-scroll" onClick={() => scrollToId('about')} aria-label="SCROLL TO DECODE — next section" style={{ background: 'none', border: 0 }}>
         <span>SCROLL TO DECODE</span>
         <span className="track" />
       </button>

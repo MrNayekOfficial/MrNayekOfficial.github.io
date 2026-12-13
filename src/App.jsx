@@ -107,7 +107,7 @@ export default function App() {
 
       <Navbar active={active} reduce={reduce} />
 
-      <div className="side-rail" aria-label="Section shortcuts">
+      <nav className="side-rail" aria-label="Section shortcuts">
         {navLinks.map((link) => (
           <button
             key={link.id}
@@ -118,7 +118,7 @@ export default function App() {
             <span>{link.index} / {link.label}</span>
           </button>
         ))}
-      </div>
+      </nav>
 
       <main id="main-content">
         <Hero />

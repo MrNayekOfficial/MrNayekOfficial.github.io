@@ -74,7 +74,7 @@ export default function About() {
         <Reveal delay={0.12} className="neural-panel panel" x={40} y={0}>
           <span className="corner tl" /><span className="corner tr" />
           <span className="corner bl" /><span className="corner br" />
-          <h4>NEURAL LINK // ACTIVE</h4>
+          <h3>NEURAL LINK // ACTIVE</h3>
           <p>Two forces, one output. The system only moves when intent and computation agree.</p>
 
           <div className="neural-diagram">

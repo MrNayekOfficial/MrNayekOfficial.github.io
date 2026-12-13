@@ -17,6 +17,9 @@
     "resume": "node scripts/build-resume.mjs"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/space-grotesk": "^5.3.1",
     "@react-three/drei": "^10.7.7",
     "@react-three/fiber": "^9.8.2",
     "framer-motion": "^14.14.0",

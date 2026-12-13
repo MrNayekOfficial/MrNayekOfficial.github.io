@@ -33,12 +33,13 @@ export default function Navbar({ active, reduce }) {
     <>
       <header className={`navbar${scrolled ? ' scrolled' : ''}`}>
         <div className="nav-inner">
-          <button className="nav-logo" onClick={() => go('home')} aria-label="Back to home" style={{ background: 'none', border: 0, padding: 0, color: 'inherit' }}>
+          <button className="nav-logo" onClick={() => go('home')} style={{ background: 'none', border: 0, padding: 0, color: 'inherit' }}>
             <span className="nav-logo-glyph"><span /></span>
             <span className="nav-logo-text">
               BN<span style={{ color: 'var(--cyan)' }}>//</span>NEURAL
               <small>OS · V2.026</small>
             </span>
+            <span className="sr-only">— back to home</span>
           </button>
 
           <nav className="nav-links" aria-label="Main navigation">
