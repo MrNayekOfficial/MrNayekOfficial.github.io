@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Biswajit Nayek — Résumé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #101828;
+        --muted: #475467;
+        --faint: #667085;
+        --line: #d0d5dd;
+        --accent: #0e7490;
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #e9edf2;
+        color: var(--ink);
+        font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+        font-size: 9.4pt;
+        line-height: 1.42;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a { color: inherit; text-decoration: none; }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 12mm auto;
+        padding: 13mm 15mm 11mm;
+        background: #fff;
+        box-shadow: 0 10px 40px rgba(16, 24, 40, 0.18);
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        gap: 12mm;
+        align-items: flex-start;
+        padding-bottom: 5mm;
+        border-bottom: 1.5pt solid var(--ink);
+      }
+
+      h1 {
+        margin: 0 0 1mm;
+        font-size: 25pt;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+      }
+
+      .role {
+        margin: 0;
+        color: var(--accent);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 8.2pt;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .contact {
+        text-align: right;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 7.6pt;
+        line-height: 1.7;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .contact strong { color: var(--ink); font-weight: 500; }
+
+      section { margin-top: 4.6mm; }
+
+      h2 {
+        margin: 0 0 2.6mm;
+        padding-bottom: 1.2mm;
+        border-bottom: 0.6pt solid var(--line);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 7.4pt;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        color: var(--accent);
+      }
+
+      .profile {
+        margin: 0;
+        max-width: 176mm;
+        color: var(--muted);
+      }
+
+      .job { margin-bottom: 3.1mm; break-inside: avoid; }
+      .job:last-child { margin-bottom: 0; }
+
+      .job-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 6mm;
+        align-items: baseline;
+      }
+
+      .job-title { margin: 0; font-size: 10pt; font-weight: 600; letter-spacing: -0.01em; }
+      .job-title span { font-weight: 400; color: var(--muted); }
+
+      .tags {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 7.2pt;
+        color: var(--faint);
+        white-space: nowrap;
+      }
+
+      .job-links {
+        margin: 0.6mm 0 0.9mm;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 7.2pt;
+        color: var(--accent);
+      }
+
+      .job-links span { color: var(--line); padding: 0 1.2mm; }
+
+      .job p { margin: 0; color: var(--muted); }
+
+      .skills {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6mm 12mm;
+      }
+
+      .skill {
+        display: flex;
+        justify-content: space-between;
+        gap: 4mm;
+        padding: 1.05mm 0;
+        border-bottom: 0.5pt dotted var(--line);
+      }
+
+      .skill b { font-weight: 500; }
+
+      .skill i {
+        font-style: normal;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 6.8pt;
+        letter-spacing: 0.1em;
+        color: var(--faint);
+      }
+
+      .focus {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.6mm;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .focus li {
+        padding: 1mm 2.4mm;
+        border: 0.6pt solid var(--line);
+        border-radius: 999px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 7pt;
+        color: var(--muted);
+      }
+
+      footer {
+        margin-top: 5mm;
+        padding-top: 2.4mm;
+        border-top: 0.6pt solid var(--line);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 7pt;
+        color: var(--faint);
+      }
+
+      @page { size: A4; margin: 0; }
+
+      @media print {
+        html, body { background: #fff; }
+        .page { margin: 0; box-shadow: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <div>
+          <h1>Biswajit Nayek</h1>
+          <p class="role">Full-Stack Developer · Computer Science Student</p>
+        </div>
+        <div class="contact">
+          West Bengal, India<br />
+          <strong>mrnayekofficial@gmail.com</strong><br />
+          github.com/MrNayekOfficial<br />
+          linkedin.com/in/mrnayekofficial
+        </div>
+      </header>
+
+      <section>
+        <h2>PROFILE</h2>
+        <p class="profile">
+          Computer Science student and full-stack developer. I build fast, accessible websites end to end —
+          from the first sketch to the deployment pipeline — using React and vanilla JavaScript, with C,
+          Python and Linux for the systems underneath. I care about interfaces that stay readable under
+          real-world constraints: slow phones, small screens and users who just want the thing to work.
+        </p>
+      </section>
+
+      <section>
+        <h2>SELECTED WORK</h2>
+
+        <article class="job">
+          <div class="job-head">
+            <h3 class="job-title">Matir Sona <span>— handcrafted clay jewellery storefront</span></h3>
+            <span class="tags">HTML · CSS · JS · Pages</span>
+          </div>
+          <p class="job-links">theadminone.github.io/matir-sona <span>·</span> github.com/TheAdminOne/matir-sona</p>
+          <p>
+            A ten-page catalogue for a Bengali festival jewellery shop: festival filters, product pages,
+            WhatsApp ordering and full SEO metadata, shipped as a zero-build static site.
+          </p>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3 class="job-title">Amarargarh High School <span>— official school website</span></h3>
+            <span class="tags">HTML · CSS · JS · Pages</span>
+          </div>
+          <p class="job-links">theadminone.github.io/amarargarhhs.github.io <span>·</span> github.com/TheAdminOne/amarargarhhs.github.io</p>
+          <p>
+            Ten Bengali-medium pages covering academics, faculty, admissions, results, notices and
+            vocational training. Navigation and footer are generated from one shared layout file so a
+            single edit updates every page.
+          </p>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3 class="job-title">Nayek's Kitchen <span>— restaurant website</span></h3>
+            <span class="tags">HTML · CSS · JS</span>
+          </div>
+          <p class="job-links">theadminone.github.io/recipe-site <span>·</span> github.com/TheAdminOne/recipe-site</p>
+          <p>
+            Menu filtering, gallery lightbox, testimonials and a booking form in plain HTML, CSS and
+            JavaScript — no framework, no build step, deployed straight from the repository.
+          </p>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3 class="job-title">termux-proot-manager <span>— Linux installer for Termux</span></h3>
+            <span class="tags">Shell · Termux · Linux</span>
+          </div>
+          <p class="job-links">github.com/TheAdminOne/termux-proot-manager</p>
+          <p>
+            An install-and-repair toolkit for proot distributions (Debian, Kali, Ubuntu, Alpine, Arch,
+            Fedora), with profile launchers and recovery scripts. Written to replace setup steps scattered
+            across forums.
+          </p>
+        </article>
+
+        <article class="job">
+          <div class="job-head">
+            <h3 class="job-title">This portfolio <span>— React, Three.js and Vite</span></h3>
+            <span class="tags">React · Three.js · Vite</span>
+          </div>
+          <p class="job-links">github.com/MrNayekOfficial/MrNayekOfficial.github.io</p>
+          <p>
+            Single-page portfolio with scroll-driven navigation, a WebGL neural-core scene, reduced-motion
+            fallbacks, a one-file content model and a CI link checker that verifies every published URL.
+          </p>
+        </article>
+      </section>
+
+      <section>
+        <h2>SKILLS</h2>
+        <div class="skills">
+          <div class="skill"><b>JavaScript</b><i>ADVANCED</i></div>
+          <div class="skill"><b>HTML / CSS</b><i>ADVANCED</i></div>
+          <div class="skill"><b>React</b><i>WORKING</i></div>
+          <div class="skill"><b>Git &amp; GitHub</b><i>ADVANCED</i></div>
+          <div class="skill"><b>Python</b><i>WORKING</i></div>
+          <div class="skill"><b>Linux / Termux</b><i>WORKING</i></div>
+          <div class="skill"><b>C</b><i>WORKING</i></div>
+          <div class="skill"><b>Three.js / WebGL</b><i>FAMILIAR</i></div>
+          <div class="skill"><b>Node.js</b><i>FAMILIAR</i></div>
+          <div class="skill"><b>UI / Motion design</b><i>WORKING</i></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>FOCUS</h2>
+        <ul class="focus">
+          <li>Data structures &amp; algorithms</li>
+          <li>Linux fundamentals</li>
+          <li>Accessible front-end</li>
+          <li>Deployment &amp; CI</li>
+          <li>Static-site engineering</li>
+          <li>Shell tooling</li>
+        </ul>
+      </section>
+
+      <footer>
+        Open to internships, freelance builds and collaborations. Every project above is public — the code is the reference.
+      </footer>
+    </main>
+  </body>
+</html>
