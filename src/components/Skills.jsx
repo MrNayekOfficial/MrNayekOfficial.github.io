@@ -4,6 +4,7 @@ import { skills } from '../data/cosmos'
 import { Icon, Reveal, SectionHeading } from './ui'
 import TechRadar from './TechRadar'
 import { bandFor } from '../lib/skills'
+import { laneColor } from '../lib/palette'
 
 const lanes = [
   {
@@ -52,7 +53,7 @@ function SkillRing({ skill }) {
     return () => cancelAnimationFrame(frame)
   }, [inView, skill.level, reduce])
 
-  const color = skill.group === 'CORE' ? '#22d3ee' : skill.group === 'SYSTEMS' ? '#a78bfa' : '#f472b6'
+  const color = laneColor[skill.group] || laneColor.CORE
   const band = bandFor(skill.level)
 
   return (

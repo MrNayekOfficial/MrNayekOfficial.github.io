@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { skills } from '../data/cosmos'
 import { Icon } from './ui'
 import { bandFor } from '../lib/skills'
+import { laneColor } from '../lib/palette'
 
-const colors = { CORE: '#22d3ee', SYSTEMS: '#a78bfa', LAB: '#f472b6' }
+const colors = laneColor
 
 function pointFor(index, total, level) {
   const angle = (index / total) * Math.PI * 2 - Math.PI / 2

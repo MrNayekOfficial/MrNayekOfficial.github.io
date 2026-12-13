@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { projects, identities } from '../data/cosmos'
 import { Icon, SectionHeading } from './ui'
 import { asset } from '../lib/assets'
+import { palette } from '../lib/palette'
 
 const filters = [
   { id: 'all', label: 'ALL BUILDS' },
@@ -10,7 +11,7 @@ const filters = [
   { id: 'tool', label: 'TOOLING' },
 ]
 
-const colorFor = (owner) => identities.find((i) => i.id === owner)?.color || '#22d3ee'
+const colorFor = (owner) => identities.find((i) => i.id === owner)?.color || palette.cyan
 
 function TiltCard({ children }) {
   const reduce = useReducedMotion()

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView, useReducedMotion } from 'framer-motion'
 import { profile } from '../data/cosmos'
+import { palette } from '../lib/palette'
 import { Icon, Reveal, SectionHeading } from './ui'
 
 function Counter({ value, suffix = '' }) {
@@ -81,27 +82,27 @@ export default function About() {
             <svg viewBox="0 0 400 220" aria-hidden="true">
               <defs>
                 <linearGradient id="flowGradient" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#a78bfa" />
-                  <stop offset="50%" stopColor="#22d3ee" />
-                  <stop offset="100%" stopColor="#22d3ee" />
+                  <stop offset="0%" stopColor={palette.violet} />
+                  <stop offset="50%" stopColor={palette.cyan} />
+                  <stop offset="100%" stopColor={palette.cyan} />
                 </linearGradient>
                 <radialGradient id="brainGlow">
-                  <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.35" />
-                  <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+                  <stop offset="0%" stopColor={palette.cyan} stopOpacity="0.35" />
+                  <stop offset="100%" stopColor={palette.cyan} stopOpacity="0" />
                 </radialGradient>
               </defs>
               <circle cx="200" cy="110" r="78" fill="url(#brainGlow)" />
-              <path className="neural-flow" d="M65 110 C 120 40, 170 40, 200 110" fill="none" stroke="#a78bfa" strokeWidth="1.2" opacity="0.8" />
-              <path className="neural-flow" d="M65 110 C 120 180, 170 180, 200 110" fill="none" stroke="#22d3ee" strokeWidth="1.2" opacity="0.8" />
+              <path className="neural-flow" d="M65 110 C 120 40, 170 40, 200 110" fill="none" stroke={palette.violet} strokeWidth="1.2" opacity="0.8" />
+              <path className="neural-flow" d="M65 110 C 120 180, 170 180, 200 110" fill="none" stroke={palette.cyan} strokeWidth="1.2" opacity="0.8" />
               <path className="neural-flow" d="M200 110 C 240 55, 285 55, 335 110" fill="none" stroke="url(#flowGradient)" strokeWidth="1.2" />
               <path className="neural-flow" d="M200 110 C 240 165, 285 165, 335 110" fill="none" stroke="url(#flowGradient)" strokeWidth="1.2" />
-              <circle cx="65" cy="110" r="16" fill="#0a1428" stroke="#a78bfa" strokeWidth="1.2" />
-              <text x="65" y="114" textAnchor="middle" fill="#a78bfa" fontSize="10" fontFamily="IBM Plex Mono">H</text>
-              <circle cx="335" cy="110" r="16" fill="#0a1428" stroke="#22d3ee" strokeWidth="1.2" />
-              <text x="335" y="114" textAnchor="middle" fill="#22d3ee" fontSize="10" fontFamily="IBM Plex Mono">AI</text>
-              <circle cx="200" cy="110" r="26" fill="#061020" stroke="#22d3ee" strokeWidth="1.2" />
-              <text x="200" y="114" textAnchor="middle" fill="#e9f1ff" fontSize="10" fontFamily="IBM Plex Mono">OUT</text>
-              <circle cx="200" cy="110" r="36" fill="none" stroke="#a78bfa" strokeWidth="0.6" strokeDasharray="2 6" opacity="0.6" />
+              <circle cx="65" cy="110" r="16" fill={palette.panel} stroke={palette.violet} strokeWidth="1.2" />
+              <text x="65" y="114" textAnchor="middle" fill={palette.violet} fontSize="10" fontFamily="IBM Plex Mono">H</text>
+              <circle cx="335" cy="110" r="16" fill={palette.panel} stroke={palette.cyan} strokeWidth="1.2" />
+              <text x="335" y="114" textAnchor="middle" fill={palette.cyan} fontSize="10" fontFamily="IBM Plex Mono">AI</text>
+              <circle cx="200" cy="110" r="26" fill={palette.deep} stroke={palette.cyan} strokeWidth="1.2" />
+              <text x="200" y="114" textAnchor="middle" fill={palette.warm} fontSize="10" fontFamily="IBM Plex Mono">OUT</text>
+              <circle cx="200" cy="110" r="36" fill="none" stroke={palette.violet} strokeWidth="0.6" strokeDasharray="2 6" opacity="0.6" />
             </svg>
             <span className="neural-node-label left">HUMAN INTENT</span>
             <span className="neural-node-label right">MACHINE SPEED</span>
@@ -110,7 +111,7 @@ export default function About() {
 
           <div style={{ marginTop: 16, borderTop: '1px solid var(--line)', paddingTop: 18 }}>
             {principles.map((item) => (
-              <div key={item.keys} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 0', borderBottom: '1px dashed rgba(125,176,255,.11)' }}>
+              <div key={item.keys} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 0', borderBottom: '1px dashed rgba(154,180,206,.11)' }}>
                 <span style={{ color: 'var(--cyan)', marginTop: 2 }}><Icon name={item.icon} size={15} /></span>
                 <span>
                   <b className="mono" style={{ display: 'block', fontSize: 9, letterSpacing: '0.14em', color: 'var(--cyan)' }}>{item.keys}</b>

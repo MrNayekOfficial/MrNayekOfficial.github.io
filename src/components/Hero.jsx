@@ -147,7 +147,7 @@ export default function Hero() {
             <div className="hud-hint"><Icon name="spark" size={12} /> DRAG THE CORE · CLICK TO PULSE</div>
             <div style={{ display: 'flex', gap: 4, marginTop: 16, height: 22, alignItems: 'flex-end' }}>
               {[36, 62, 44, 80, 52, 94, 68, 42, 76, 58, 88, 50, 70, 96, 60, 82].map((h, i) => (
-                <span key={i} style={{ flex: 1, height: `${h}%`, background: i % 3 === 0 ? 'var(--violet)' : 'rgba(34,211,238,.65)', opacity: 0.35 + h / 160 }} />
+                <span key={i} style={{ flex: 1, height: `${h}%`, background: i % 3 === 0 ? 'var(--violet)' : 'rgba(84, 214, 224, 0.65)', opacity: 0.35 + h / 160 }} />
               ))}
             </div>
           </div>

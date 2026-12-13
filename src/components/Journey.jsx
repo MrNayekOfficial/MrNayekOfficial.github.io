@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { journey, identities } from '../data/cosmos'
+import { palette } from '../lib/palette'
 import { Reveal, SectionHeading } from './ui'
 
-const colorFor = (node) => identities.find((i) => i.id === node)?.color || '#22d3ee'
+const colorFor = (node) => identities.find((i) => i.id === node)?.color || palette.cyan
 
 export default function Journey() {
   const ref = useRef(null)

@@ -4,6 +4,8 @@
 //  the CI link checker (npm run check:links) validates them.
 // =============================================================
 
+import { palette } from '../lib/palette.js'
+
 export const profile = {
   name: 'Biswajit Nayek',
   handle: 'MrNayekOfficial',
@@ -42,7 +44,7 @@ export const identities = [
     username: 'MrNayekOfficial',
     url: 'https://github.com/MrNayekOfficial',
     avatar: 'avatars/mrnayekofficial.jpg',
-    color: '#22d3ee',
+    color: palette.cyan,
     bio: 'The main signal. A Computer Science student working in C, Python and Unix, and the account that publishes this portfolio. Foundations first: data structures, clean code and daily builds.',
     focus: ['C / Python', 'Unix & shell', 'Data structures', 'Web fundamentals'],
     repos: 2,
@@ -57,7 +59,7 @@ export const identities = [
     username: 'TheAdminOne',
     url: 'https://github.com/TheAdminOne',
     avatar: 'avatars/theadminone.jpg',
-    color: '#a78bfa',
+    color: palette.violet,
     bio: 'The engineering lane and the busiest orbit: real websites shipped for a school, a clay-jewellery shop and a restaurant, plus Termux/Linux tooling — all deployed free on GitHub Pages.',
     focus: ['Static site engineering', 'GitHub Pages & SEO', 'Vanilla JavaScript', 'Shell tooling'],
     repos: 12,
@@ -72,7 +74,7 @@ export const identities = [
     username: 'TheFriendOfficial',
     url: 'https://github.com/TheFriendOfficial',
     avatar: 'avatars/thefriendofficial.png',
-    color: '#f472b6',
+    color: palette.pink,
     bio: 'The oldest orbit: early C practice and a small file-copy utility from before the other accounts existed. Most of its work has since moved into the build lane, and the repositories stay public as a record.',
     focus: ['C language', 'Linux / CLI', 'File tooling', 'Early experiments'],
     repos: 2,

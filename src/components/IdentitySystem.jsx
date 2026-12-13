@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { identities } from '../data/cosmos'
 import { asset } from '../lib/assets'
+import { palette } from '../lib/palette'
 import { Icon, SectionHeading, Reveal } from './ui'
 
 const nodePositions = {
@@ -71,13 +72,13 @@ export default function IdentitySystem() {
             <title>Three GitHub accounts: MrNayekOfficial, TheAdminOne and TheFriendOfficial</title>
             <defs>
               <radialGradient id="coreGlow">
-                <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+                <stop offset="0%" stopColor={palette.cyan} stopOpacity="0.8" />
+                <stop offset="100%" stopColor={palette.cyan} stopOpacity="0" />
               </radialGradient>
               <linearGradient id="linkGradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.05" />
-                <stop offset="50%" stopColor="#22d3ee" stopOpacity="0.5" />
-                <stop offset="100%" stopColor="#a78bfa" stopOpacity="0.05" />
+                <stop offset="0%" stopColor={palette.cyan} stopOpacity="0.05" />
+                <stop offset="50%" stopColor={palette.cyan} stopOpacity="0.5" />
+                <stop offset="100%" stopColor={palette.violet} stopOpacity="0.05" />
               </linearGradient>
             </defs>
 
@@ -107,10 +108,10 @@ export default function IdentitySystem() {
             })}
 
             <circle cx="250" cy="250" r="66" fill="url(#coreGlow)" className={reduce ? '' : 'orbit-core-glow'} style={{ transformOrigin: '250px 250px' }} />
-            <circle cx="250" cy="250" r="38" fill="#081426" stroke="#22d3ee" strokeOpacity="0.7" strokeWidth="1" />
-            <circle cx="250" cy="250" r="30" fill="none" stroke="#a78bfa" strokeOpacity="0.5" strokeWidth="1" strokeDasharray="3 5" />
-            <text x="250" y="256" textAnchor="middle" fill="#e9f1ff" fontFamily="Space Grotesk, sans-serif" fontSize="20" fontWeight="700">BN</text>
-            <text x="250" y="302" textAnchor="middle" fill="#7c90b2" fontFamily="IBM Plex Mono, monospace" fontSize="8" letterSpacing="2">CENTRAL CORE</text>
+            <circle cx="250" cy="250" r="38" fill={palette.panel} stroke={palette.cyan} strokeOpacity="0.7" strokeWidth="1" />
+            <circle cx="250" cy="250" r="30" fill="none" stroke={palette.violet} strokeOpacity="0.5" strokeWidth="1" strokeDasharray="3 5" />
+            <text x="250" y="256" textAnchor="middle" fill={palette.warm} fontFamily="Space Grotesk, sans-serif" fontSize="20" fontWeight="700">BN</text>
+            <text x="250" y="302" textAnchor="middle" fill={palette.mutedDim} fontFamily="IBM Plex Mono, monospace" fontSize="8" letterSpacing="2">CENTRAL CORE</text>
 
             {accounts.map((a) => {
               const p = nodePositions[a.id]
