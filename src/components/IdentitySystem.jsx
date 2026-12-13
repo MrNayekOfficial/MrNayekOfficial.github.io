@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { identities } from '../data/cosmos'
+import { asset } from '../lib/assets'
 import { Icon, SectionHeading, Reveal } from './ui'
 
 const nodePositions = {
@@ -17,7 +18,7 @@ export default function IdentitySystem() {
 
   useEffect(() => {
     const controller = new AbortController()
-    const cacheKey = 'neural-identity-cache'
+    const cacheKey = 'neural-identity-cache-v2'
 
     try {
       const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null')
@@ -29,19 +30,13 @@ export default function IdentitySystem() {
 
     const load = async () => {
       const limit = await fetch('https://api.github.com/rate_limit', { signal: controller.signal }).then((r) => r.json())
-      if (limit.resources?.core?.remaining < identities.length) return
+      if ((limit.resources?.core?.remaining ?? 0) < identities.length) return
       const results = await Promise.allSettled(
         identities.map(async (account) => {
           const response = await fetch(`https://api.github.com/users/${account.username}`, { signal: controller.signal })
           if (!response.ok) throw new Error('GitHub unavailable')
           const data = await response.json()
-          const joined = new Date(data.created_at)
-          return {
-            ...account,
-            repos: data.public_repos,
-            followers: data.followers,
-            joined: joined.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
-          }
+          return { ...account, repos: data.public_repos }
         }),
       )
       const fresh = results.filter((r) => r.status === 'fulfilled').map((r) => r.value)
@@ -72,7 +67,8 @@ export default function IdentitySystem() {
         <Reveal className="orbit-visual panel" x={-50} y={0} blur={8}>
           <span className="corner tl" /><span className="corner tr" />
           <span className="corner bl" /><span className="corner br" />
-          <svg viewBox="0 0 500 500" role="img" aria-label="Interactive diagram of three GitHub identity orbits">
+          <svg viewBox="0 0 500 500" role="group" aria-label="Interactive diagram of three GitHub identity orbits">
+            <title>Three GitHub accounts: MrNayekOfficial, TheAdminOne and TheFriendOfficial</title>
             <defs>
               <radialGradient id="coreGlow">
                 <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.8" />
@@ -114,7 +110,7 @@ export default function IdentitySystem() {
             <circle cx="250" cy="250" r="38" fill="#081426" stroke="#22d3ee" strokeOpacity="0.7" strokeWidth="1" />
             <circle cx="250" cy="250" r="30" fill="none" stroke="#a78bfa" strokeOpacity="0.5" strokeWidth="1" strokeDasharray="3 5" />
             <text x="250" y="256" textAnchor="middle" fill="#e9f1ff" fontFamily="Space Grotesk, sans-serif" fontSize="20" fontWeight="700">BN</text>
-            <text x="250" y="302" textAnchor="middle" fill="#5f7396" fontFamily="IBM Plex Mono, monospace" fontSize="8" letterSpacing="2">CENTRAL CORE</text>
+            <text x="250" y="302" textAnchor="middle" fill="#7c90b2" fontFamily="IBM Plex Mono, monospace" fontSize="8" letterSpacing="2">CENTRAL CORE</text>
 
             {accounts.map((a) => {
               const p = nodePositions[a.id]
@@ -129,12 +125,17 @@ export default function IdentitySystem() {
                   tabIndex={0}
                   aria-label={`Inspect ${a.username}`}
                   onClick={() => setActiveId(a.id)}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setActiveId(a.id) }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      setActiveId(a.id)
+                    }
+                  }}
                   style={{ color: a.color }}
                 >
                   <circle cx={p.x} cy={p.y} r={isActive ? 28 : 22} fill="none" stroke={a.color} strokeOpacity={isActive ? 0.9 : 0.4} strokeWidth="1" />
                   <circle cx={p.x} cy={p.y} r={isActive ? 20 : 16} fill="#081426" stroke={a.color} strokeWidth="1.5" />
-                  <image href={a.avatar} x={p.x - 14} y={p.y - 14} width="28" height="28" clipPath={`url(#clip-${a.id})`} />
+                  <image href={asset(a.avatar)} x={p.x - 14} y={p.y - 14} width="28" height="28" clipPath={`url(#clip-${a.id})`} />
                   <defs>
                     <clipPath id={`clip-${a.id}`}><circle cx={p.x} cy={p.y} r="14" /></clipPath>
                   </defs>
@@ -152,15 +153,14 @@ export default function IdentitySystem() {
         </Reveal>
 
         <div>
-          <div className="identity-tabs" role="tablist" aria-label="GitHub identities">
+          <div className="identity-tabs" role="group" aria-label="GitHub identities">
             {accounts.map((a) => (
               <button
                 key={a.id}
                 className={`identity-tab${activeId === a.id ? ' active' : ''}`}
                 style={{ '--tab-color': a.color }}
                 onClick={() => setActiveId(a.id)}
-                role="tab"
-                aria-selected={activeId === a.id}
+                aria-pressed={activeId === a.id}
               >
                 {a.codename} · {a.username}
               </button>
@@ -178,7 +178,7 @@ export default function IdentitySystem() {
             <span className="corner tl" /><span className="corner tr" />
             <span className="corner bl" /><span className="corner br" />
             <div className="identity-detail-head">
-              <div className="identity-avatar"><img src={active.avatar} alt={`${active.username} avatar`} loading="lazy" /></div>
+              <div className="identity-avatar"><img src={asset(active.avatar)} alt={`${active.username} avatar`} loading="lazy" /></div>
               <div>
                 <span className="eyebrow" style={{ color: active.color }}>{active.accentLabel}</span>
                 <h3>{active.title}</h3>
@@ -190,8 +190,8 @@ export default function IdentitySystem() {
 
             <div className="identity-metrics">
               <div className="identity-metric"><b>{active.repos}</b><span>PUBLIC REPOS</span></div>
-              <div className="identity-metric"><b>{active.followers}</b><span>FOLLOWERS</span></div>
-              <div className="identity-metric"><b>{active.joined.split(' ')[active.joined.split(' ').length - 1]}</b><span>ESTABLISHED</span></div>
+              <div className="identity-metric"><b>{String(active.highlights.length).padStart(2, '0')}</b><span>FEATURED BUILDS</span></div>
+              <div className="identity-metric"><b>ON</b><span>STATUS</span></div>
             </div>
 
             <div className="focus-list">

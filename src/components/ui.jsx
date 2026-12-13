@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 
 const paths = {
@@ -12,6 +13,7 @@ const paths = {
   check: <path d="m4 12 5 5L20 6" />,
   cpu: <><rect x="7" y="7" width="10" height="10" rx="1" /><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" /></>,
   send: <><path d="m21 3-9 18-2.5-7.5L2 11l19-8Z" /><path d="m9.5 13.5 5-5" /></>,
+  download: <><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></>,
   spark: <><path d="m12 2 2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2Z" /></>,
   globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></>,
   external: <><path d="M14 4h6v6" /><path d="M20 4 10 14" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></>,
@@ -64,11 +66,25 @@ export function SectionHeading({ index, eyebrow, title, accent, note }) {
 
 export function Reveal({ children, delay = 0, y = 28, x = 0, scale = 1, blur = 0, rotate = 0, className = '', as = 'div', amount = 0.15 }) {
   const reduce = useReducedMotion()
+  const [narrow, setNarrow] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches,
+  )
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 900px)')
+    const sync = () => setNarrow(query.matches)
+    sync()
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [])
+
+  // Horizontal travel is what pushes panels past a phone's viewport.
+  const offsetX = narrow ? 0 : x
   const Tag = motion[as] || motion.div
   return (
     <Tag
       className={className}
-      initial={reduce ? false : { opacity: 0, y, x, scale, rotate, filter: blur ? `blur(${blur}px)` : 'blur(0px)' }}
+      initial={reduce ? false : { opacity: 0, y, x: offsetX, scale, rotate, filter: blur ? `blur(${blur}px)` : 'blur(0px)' }}
       whileInView={{ opacity: 1, y: 0, x: 0, scale: 1, rotate: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, amount }}
       transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}

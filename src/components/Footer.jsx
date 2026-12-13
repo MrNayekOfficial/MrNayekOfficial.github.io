@@ -1,6 +1,7 @@
 import { profile, navLinks } from '../data/cosmos'
 import { Icon } from './ui'
 import { scrollToId } from '../lib/scroll'
+import { asset } from '../lib/assets'
 
 export default function Footer() {
   return (
@@ -23,7 +24,7 @@ export default function Footer() {
             {profile.socials.map((s) => (
               <a key={s.label} href={s.href} target={s.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">{s.label.toUpperCase()}</a>
             ))}
-            <a href={profile.commandCenter} target="_blank" rel="noreferrer">COMMAND CENTER</a>
+            <a href={asset(profile.resume)} target="_blank" rel="noreferrer">RÉSUMÉ</a>
           </div>
         </div>
 

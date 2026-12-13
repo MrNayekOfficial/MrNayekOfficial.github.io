@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { projects, identities } from '../data/cosmos'
 import { Icon, SectionHeading } from './ui'
+import { asset } from '../lib/assets'
 
 const filters = [
-  { id: 'all', label: 'ALL SYSTEMS' },
+  { id: 'all', label: 'ALL BUILDS' },
   { id: 'core', label: 'CORE' },
-  { id: 'systems', label: 'SYSTEMS' },
-  { id: 'creative', label: 'LAB' },
+  { id: 'systems', label: 'BUILD LANE' },
+  { id: 'creative', label: 'EARLY LAB' },
 ]
 
 const colorFor = (owner) => identities.find((i) => i.id === owner)?.color || '#22d3ee'
@@ -41,10 +42,10 @@ export default function Projects() {
         eyebrow="DEPLOYED SYSTEMS"
         title="SELECTED"
         accent="BUILDS"
-        note="Real public repositories from all three orbits. Filter by lane, then open the source to see the thinking underneath."
+        note="Four real projects, each with its source and — where it exists — a live site. Filter by lane, then open the build."
       />
 
-      <div className="project-filters" role="group" aria-label="Filter projects by orbit">
+      <div className="project-filters" role="group" aria-label="Filter projects by account">
         {filters.map((f) => (
           <button
             key={f.id}
@@ -55,6 +56,7 @@ export default function Projects() {
             {f.label}
           </button>
         ))}
+        <span className="project-count" aria-live="polite">{shown.length} SHOWN</span>
       </div>
 
       <motion.div className="project-grid" layout>
@@ -63,7 +65,7 @@ export default function Projects() {
             <motion.div
               key={project.title}
               layout
-              initial={reduce ? false : { opacity: 0, scale: 0.94, x: i % 2 ? 34 : -34, y: 24 }}
+              initial={reduce ? false : { opacity: 0, scale: 0.94, y: 24 }}
               animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
               exit={{ opacity: 0, scale: 0.94, y: 12 }}
               transition={{ duration: 0.55, delay: reduce ? 0 : i * 0.045, ease: [0.22, 1, 0.36, 1] }}
@@ -71,6 +73,20 @@ export default function Projects() {
               <TiltCard>
                 <article className="project-card panel" style={{ '--card-color': colorFor(project.owner) }}>
                   <span className="corner tl" /><span className="corner br" />
+
+                  {project.image && (
+                    <div className="project-media">
+                      <img
+                        src={asset(project.image)}
+                        alt={`Screenshot of ${project.title}`}
+                        width="1200"
+                        height="750"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  )}
+
                   <div className="project-top">
                     <span className="project-index">SYS.{String(i + 1).padStart(2, '0')}</span>
                     <span className="project-badge">{project.account}</span>
@@ -87,11 +103,11 @@ export default function Projects() {
                     </a>
                     {project.live && (
                       <a href={project.live} target="_blank" rel="noreferrer">
-                        LIVE <Icon name="external" size={12} />
+                        LIVE SITE <Icon name="external" size={12} />
                       </a>
                     )}
                     <span className="mono dim" style={{ marginLeft: 'auto', fontSize: 9 }}>
-                      {project.stars !== null ? `★ ${project.stars}` : 'NEW'}
+                      {project.live ? 'DEPLOYED' : 'OPEN SOURCE'}
                     </span>
                   </div>
                 </article>

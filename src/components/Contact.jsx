@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { profile } from '../data/cosmos'
 import { Icon, SectionHeading, Reveal } from './ui'
+import { asset } from '../lib/assets'
 
 export default function Contact() {
   const reduce = useReducedMotion()
@@ -50,15 +51,20 @@ export default function Contact() {
             <a className="contact-detail" href={`mailto:${profile.email}`}>
               <Icon name="mail" size={16} /> <span>{profile.email}</span>
             </a>
-            <button className="contact-detail" onClick={copy} style={{ width: '100%', textAlign: 'left' }}>
+            <button className="contact-detail" onClick={copy} style={{ width: '100%', textAlign: 'left' }} aria-describedby="copy-status">
               <Icon name={copied ? 'check' : 'copy'} size={16} />
               <span>{copied ? 'EMAIL COPIED TO CLIPBOARD' : 'COPY EMAIL ADDRESS'}</span>
             </button>
+            <span id="copy-status" className="sr-only" role="status">{copied ? 'Email address copied' : ''}</span>
             <div className="contact-detail"><Icon name="pin" size={16} /><span>{profile.location}</span></div>
-            <a className="contact-detail" href={profile.commandCenter} target="_blank" rel="noreferrer">
-              <Icon name="external" size={16} /><span>Command Center · TheFriendOfficial/MrNayekOfficial</span>
+            <a className="contact-detail" href={asset(profile.resume)} target="_blank" rel="noreferrer">
+              <Icon name="download" size={16} /><span>Résumé · one page, PDF</span>
             </a>
           </div>
+
+          <p className="contact-availability">
+            <i /> Open to internships, freelance builds and collaborations.
+          </p>
 
           <div className="contact-socials" aria-label="Social links">
             {profile.socials.map((s) => (
@@ -87,15 +93,15 @@ export default function Contact() {
               <form onSubmit={submit}>
                 <div className="form-field">
                   <label htmlFor="c-name">01 / Your name</label>
-                  <input id="c-name" required value={form.name} onChange={update('name')} placeholder="Ada Lovelace" />
+                  <input id="c-name" required maxLength={80} autoComplete="name" value={form.name} onChange={update('name')} placeholder="Ada Lovelace" />
                 </div>
                 <div className="form-field">
                   <label htmlFor="c-email">02 / Your email</label>
-                  <input id="c-email" type="email" required value={form.email} onChange={update('email')} placeholder="ada@example.com" />
+                  <input id="c-email" type="email" required maxLength={120} autoComplete="email" value={form.email} onChange={update('email')} placeholder="ada@example.com" />
                 </div>
                 <div className="form-field">
                   <label htmlFor="c-message">03 / Your message</label>
-                  <textarea id="c-message" required value={form.message} onChange={update('message')} placeholder="I have an idea that..." />
+                  <textarea id="c-message" required maxLength={2000} value={form.message} onChange={update('message')} placeholder="I have an idea that..." />
                 </div>
                 <button className="btn btn-primary" type="submit">
                   TRANSMIT MESSAGE <Icon name="send" size={14} />

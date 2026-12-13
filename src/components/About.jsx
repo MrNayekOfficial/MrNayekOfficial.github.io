@@ -48,9 +48,9 @@ export default function About() {
         <Reveal className="about-copy" x={-40} y={0}>
           <p>{profile.summary}</p>
           <p>
-            The three GitHub accounts are <strong>not alt personas</strong>. They are specialized lanes: the
-            primary account for architecture and identity, a systems account for web engineering and
-            deployment, and a creator account for design, automation and open experiments.
+            The three GitHub accounts are separate on purpose: one for <strong>foundations</strong> and this
+            portfolio, one for <strong>client and school builds</strong>, and one for <strong>early C
+            experiments</strong>. Same person, different stages of the work — nothing here is a persona.
           </p>
           <p>
             I treat AI as an intelligent collaborator, not an autopilot. It compresses the distance between

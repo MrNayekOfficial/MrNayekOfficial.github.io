@@ -13,7 +13,6 @@ export default function Cursor() {
 
   useEffect(() => {
     if (!window.matchMedia('(pointer: fine)').matches) return undefined
-    document.body.classList.add('custom-cursor')
     const move = (e) => {
       x.set(e.clientX)
       y.set(e.clientY)
@@ -24,7 +23,6 @@ export default function Cursor() {
     window.addEventListener('mousemove', move)
     document.addEventListener('mouseleave', leave)
     return () => {
-      document.body.classList.remove('custom-cursor')
       window.removeEventListener('mousemove', move)
       document.removeEventListener('mouseleave', leave)
     }

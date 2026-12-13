@@ -3,10 +3,11 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { profile } from '../data/cosmos'
 import { Icon, Magnetic } from './ui'
 import { scrollToId } from '../lib/scroll'
+import { asset } from '../lib/assets'
 
 const Scene = lazy(() => import('./Scene'))
 
-const roles = ['Developer', 'Systems Thinker', 'Creative Engineer', 'Problem Solver']
+const roles = ['Full-stack developer', 'CS student', 'Systems tinkerer', 'Interface builder']
 
 function useTypewriter(words, reduce) {
   const [index, setIndex] = useState(0)
@@ -38,15 +39,19 @@ function useTypewriter(words, reduce) {
 export default function Hero() {
   const reduce = useReducedMotion()
   const typed = useTypewriter(roles, reduce)
-  const [webgl, setWebgl] = useState(true)
+  const [showScene, setShowScene] = useState(false)
 
   useEffect(() => {
+    // Skip the 3D chunk on phones and low-memory devices: it is ~250KB gzip
+    // and the CSS fallback already carries the visual identity.
+    const small = window.matchMedia('(max-width: 700px)').matches
+    const lowMemory = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory < 4
+    if (small || lowMemory) return
     try {
       const canvas = document.createElement('canvas')
-      const ok = canvas.getContext('webgl2') || canvas.getContext('webgl')
-      if (!ok) setWebgl(false)
+      setShowScene(Boolean(canvas.getContext('webgl2') || canvas.getContext('webgl')))
     } catch {
-      setWebgl(false)
+      setShowScene(false)
     }
   }, [])
 
@@ -58,8 +63,8 @@ export default function Hero() {
 
   return (
     <section id="home" className="hero">
-      <div className={`hero-canvas${webgl && !reduce ? ' interactive' : ''}`} aria-hidden="true">
-        {webgl && !reduce ? (
+      <div className={`hero-canvas${showScene && !reduce ? ' interactive' : ''}`} aria-hidden="true">
+        {showScene && !reduce ? (
           <Suspense fallback={<div className="hero-fallback"><span className="ring" /><span className="ring" /><span className="glow" /></div>}>
             <Scene reduce={reduce} />
           </Suspense>
@@ -71,15 +76,15 @@ export default function Hero() {
       <div className="hero-inner">
         <div className="hero-copy">
           <motion.div {...fade(0.1)}>
-            <span className="hero-kicker"><span className="line" /> {profile.name.toUpperCase()} // DEVELOPMENT JOURNEY</span>
+            <span className="hero-kicker"><span className="line" /> OPEN TO INTERNSHIPS // WEST BENGAL, INDIA</span>
           </motion.div>
 
           <h1 className="hero-title">
             <motion.span className="line" initial={reduce ? false : { y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.95, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}>
-              <span>CODE THE</span>
-            </motion.span>
+              <span>BISWAJIT</span>
+            </motion.span>{' '}
             <motion.span className="line" initial={reduce ? false : { y: '110%' }} animate={{ y: 0 }} transition={{ duration: 0.95, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}>
-              <span className="accent">UNKNOWN</span>
+              <span className="accent">NAYEK</span>
             </motion.span>
           </h1>
 
@@ -90,17 +95,22 @@ export default function Hero() {
               <span className="caret" />
             </div>
             <p className="hero-sub">
-              I turn half-formed ideas into things you can actually use. Three GitHub orbits, one continuous line
-              from first script to full systems — with <strong style={{ color: 'var(--cyan)' }}>AI as the co-pilot</strong>
-              {' '}and <strong style={{ color: 'var(--text)' }}>human judgement at the wheel</strong>.
+              I build fast, accessible websites and the systems behind them. Currently a CS student shipping
+              real sites for schools and small businesses — with <strong style={{ color: 'var(--text)' }}>React,
+              vanilla JavaScript</strong> and a soft spot for motion that means something.
             </p>
           </motion.div>
 
           <motion.div className="hero-actions" {...fade(0.52)}>
             <Magnetic>
-              <button className="btn btn-primary" onClick={() => scrollToId('identity')}>
-                EXPLORE THE SYSTEM <Icon name="arrowDown" size={14} />
+              <button className="btn btn-primary" onClick={() => scrollToId('projects')}>
+                VIEW PROJECTS <Icon name="arrowDown" size={14} />
               </button>
+            </Magnetic>
+            <Magnetic>
+              <a className="btn" href={asset(profile.resume)} target="_blank" rel="noreferrer">
+                <Icon name="download" size={15} /> RÉSUMÉ
+              </a>
             </Magnetic>
             <Magnetic>
               <a className="btn" href={profile.github} target="_blank" rel="noreferrer">
@@ -115,16 +125,13 @@ export default function Hero() {
                 <Icon name={s.name} size={17} />
               </a>
             ))}
-            <a className="btn btn-ghost" href={profile.commandCenter} target="_blank" rel="noreferrer" style={{ padding: '10px 14px', fontSize: 9 }}>
-              COMMAND CENTER <Icon name="external" size={12} />
-            </a>
           </motion.div>
 
           <motion.div className="hero-meta" {...fade(0.7)}>
-            <div><b>03</b><span>GitHub Orbits</span></div>
-            <div><b>12+</b><span>Repositories</span></div>
-            <div><b>2024 → ∞</b><span>Journey Log</span></div>
-            <div><b>∞</b><span>Curiosity</span></div>
+            <div><b>16</b><span>Public Repos</span></div>
+            <div><b>04</b><span>Selected Builds</span></div>
+            <div><b>03</b><span>Live Sites</span></div>
+            <div><b>02</b><span>Core Languages</span></div>
           </motion.div>
         </div>
 
@@ -134,9 +141,9 @@ export default function Hero() {
             <div className="hud-head"><span>CORE TELEMETRY</span><i /></div>
             <div className="hud-row"><span>IDENTITY</span><b>BN // 001</b></div>
             <div className="hud-row"><span>STATUS</span><b>ONLINE</b></div>
-            <div className="hud-row"><span>LOCATION</span><b>IN / WB</b></div>
-            <div className="hud-row"><span>MODE</span><b>HUMAN + AI</b></div>
-            <div className="hud-row"><span>ORBITS</span><b>03 ACTIVE</b></div>
+            <div className="hud-row"><span>FOCUS</span><b>FULL-STACK</b></div>
+            <div className="hud-row"><span>BASE</span><b>IN / WB</b></div>
+            <div className="hud-row"><span>ACCOUNTS</span><b>03 ACTIVE</b></div>
             <div className="hud-hint"><Icon name="spark" size={12} /> DRAG THE CORE · CLICK TO PULSE</div>
             <div style={{ display: 'flex', gap: 4, marginTop: 16, height: 22, alignItems: 'flex-end' }}>
               {[36, 62, 44, 80, 52, 94, 68, 42, 76, 58, 88, 50, 70, 96, 60, 82].map((h, i) => (
@@ -147,7 +154,7 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      <button className="hero-scroll" onClick={() => scrollToId('identity')} aria-label="Scroll to next section" style={{ background: 'none', border: 0 }}>
+      <button className="hero-scroll" onClick={() => scrollToId('about')} aria-label="Scroll to the next section" style={{ background: 'none', border: 0 }}>
         <span>SCROLL TO DECODE</span>
         <span className="track" />
       </button>

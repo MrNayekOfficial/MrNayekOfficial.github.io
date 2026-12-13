@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { skills } from '../data/cosmos'
 import { Icon } from './ui'
+import { bandFor } from '../lib/skills'
 
 const colors = { CORE: '#22d3ee', SYSTEMS: '#a78bfa', LAB: '#f472b6' }
 
@@ -24,10 +25,10 @@ export default function TechRadar() {
         <div className="radar-readout" style={{ '--dot-color': selectedColor }}>
           <div className="radar-readout-top">
             <span>{active.group} MODULE</span>
-            <b>{active.level}%</b>
+            <b>{bandFor(active.level)}</b>
           </div>
           <strong>{active.name}</strong>
-          <div className="radar-meter"><i style={{ width: `${active.level}%` }} /></div>
+          <span className="radar-evidence">{active.evidence}</span>
           <span className="radar-hint"><Icon name="spark" size={12} /> SELECT A NODE TO EXPLORE</span>
         </div>
       </div>
@@ -49,7 +50,7 @@ export default function TechRadar() {
             onMouseEnter={() => setActive(skill)}
             onFocus={() => setActive(skill)}
             onClick={() => setActive(skill)}
-            aria-label={`${skill.name}, ${skill.level} percent, ${skill.group} lane`}
+            aria-label={`${skill.name}, ${bandFor(skill.level)} level, ${skill.group} lane`}
           >
             <i />
           </button>

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
-import { skills, certifications } from '../data/cosmos'
+import { skills } from '../data/cosmos'
 import { Icon, Reveal, SectionHeading } from './ui'
 import TechRadar from './TechRadar'
+import { bandFor } from '../lib/skills'
 
 const lanes = [
   {
@@ -52,22 +53,23 @@ function SkillRing({ skill }) {
   }, [inView, skill.level, reduce])
 
   const color = skill.group === 'CORE' ? '#22d3ee' : skill.group === 'SYSTEMS' ? '#a78bfa' : '#f472b6'
+  const band = bandFor(skill.level)
 
   return (
     <motion.article
       ref={ref}
       className="skill-card panel"
+      aria-label={`${skill.name}: ${band}. ${skill.evidence}`}
       initial={reduce ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.5 }}
     >
       <span className="corner tl" /><span className="corner br" />
-      <div className="skill-ring" style={{ '--level': level, '--ring-color': color }}>
-        <span>{level}%</span>
-      </div>
+      <div className="skill-ring" style={{ '--level': level, '--ring-color': color }} aria-hidden="true" />
       <h3>{skill.name}</h3>
-      <small>{skill.group}</small>
+      <small>{band} · {skill.group}</small>
+      <p className="skill-evidence">{skill.evidence}</p>
     </motion.article>
   )
 }
@@ -108,14 +110,6 @@ export default function Skills() {
         </div>
         <div className="skill-grid">
           {skills.map((skill) => <SkillRing key={skill.name} skill={skill} />)}
-        </div>
-      </Reveal>
-
-      <Reveal delay={0.14}>
-        <div className="cert-row">
-          {certifications.map((c) => (
-            <span key={c.title}><b>{c.year}</b> · {c.title} <span className="dim">/ {c.issuer}</span></span>
-          ))}
         </div>
       </Reveal>
     </section>

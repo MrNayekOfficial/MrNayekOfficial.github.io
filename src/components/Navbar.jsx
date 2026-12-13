@@ -4,6 +4,7 @@ import { navLinks, profile } from '../data/cosmos'
 import { Icon } from './ui'
 import SoundToggle from './SoundToggle'
 import { scrollToId } from '../lib/scroll'
+import { asset } from '../lib/assets'
 
 export default function Navbar({ active, reduce }) {
   const [scrolled, setScrolled] = useState(false)
@@ -46,6 +47,7 @@ export default function Navbar({ active, reduce }) {
                 key={link.id}
                 className={`nav-link${active === link.id ? ' active' : ''}`}
                 onClick={() => go(link.id)}
+                aria-current={active === link.id ? 'true' : undefined}
                 style={{ background: 'none', border: 0, padding: '8px 0' }}
               >
                 {link.label}
@@ -57,6 +59,9 @@ export default function Navbar({ active, reduce }) {
           </nav>
 
           <div className="nav-actions">
+            <a className="btn nav-resume" href={asset(profile.resume)} target="_blank" rel="noreferrer">
+              RÉSUMÉ <Icon name="download" size={12} />
+            </a>
             <SoundToggle />
             <div className="nav-status">
               <i /> <span>ALL SYSTEMS ONLINE</span>
@@ -90,6 +95,9 @@ export default function Navbar({ active, reduce }) {
                 {link.label} <small>{link.index}</small>
               </a>
             ))}
+            <a href={asset(profile.resume)} target="_blank" rel="noreferrer">
+              RÉSUMÉ <small>PDF</small>
+            </a>
             <p className="mono dim" style={{ fontSize: 10, marginTop: 22 }}>
               {profile.location.toUpperCase()} · {profile.email}
             </p>

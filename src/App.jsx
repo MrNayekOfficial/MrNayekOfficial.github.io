@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, useReducedMotion } from 'framer-motion'
 import Lenis from 'lenis'
-import Preloader from './components/Preloader'
+import Preloader, { INTRO_SEEN_KEY } from './components/Preloader'
 import Cursor from './components/Cursor'
 import WarpField from './components/WarpField'
 import WarpOverlay from './components/WarpOverlay'
@@ -20,11 +20,20 @@ import { navLinks } from './data/cosmos'
 import { jumpToId, scrollToId } from './lib/scroll'
 
 export default function App() {
-  const [loaded, setLoaded] = useState(false)
+  const reduce = useReducedMotion()
+  // Skip the intro entirely on repeat visits and for reduced motion; deciding
+  // after mount would flash the overlay for a frame.
+  const [loaded, setLoaded] = useState(() => {
+    if (reduce) return true
+    try {
+      return sessionStorage.getItem(INTRO_SEEN_KEY) === '1'
+    } catch {
+      return false
+    }
+  })
   const [active, setActive] = useState('home')
   const [warp, setWarp] = useState(null)
   const timers = useRef([])
-  const reduce = useReducedMotion()
   const finishLoading = useCallback(() => setLoaded(true), [])
   const warpLabel = navLinks.find((link) => link.id === warp)?.label || 'TRAVELING'
 
@@ -85,6 +94,8 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+
       <AnimatePresence>
         {!loaded && <Preloader onDone={finishLoading} reduce={reduce} />}
       </AnimatePresence>
@@ -109,7 +120,7 @@ export default function App() {
         ))}
       </div>
 
-      <main>
+      <main id="main-content">
         <Hero />
         <IdentitySystem />
         <About />
