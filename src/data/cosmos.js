@@ -88,6 +88,7 @@ export const projects = [
     owner: 'systems',
     account: 'TheAdminOne',
     category: 'Catalogue · Commerce',
+    kind: 'site',
     description:
       'A shop front for handmade clay jewellery made for Durga Puja and Bengali festivals. Ten product pages, festival filters, WhatsApp ordering and full SEO metadata, shipped as a zero-build static site on GitHub Pages.',
     tech: ['HTML', 'CSS', 'Vanilla JS', 'GitHub Pages'],
@@ -101,6 +102,7 @@ export const projects = [
     owner: 'systems',
     account: 'TheAdminOne',
     category: 'Institution Website',
+    kind: 'site',
     description:
       'A ten-page Bengali-medium school website covering academics, faculty, admissions, results, notices, gallery and vocational training. Navigation and footer are injected from one shared layout file, so a change lands on every page.',
     tech: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
@@ -114,6 +116,7 @@ export const projects = [
     owner: 'systems',
     account: 'TheAdminOne',
     category: 'Restaurant Website',
+    kind: 'site',
     description:
       'A restaurant site with a filterable menu, gallery lightbox, testimonials and a booking form. No framework and no build step — plain HTML, CSS and JavaScript, deployed straight from the repository.',
     tech: ['HTML', 'CSS', 'Vanilla JS'],
@@ -127,6 +130,7 @@ export const projects = [
     owner: 'systems',
     account: 'TheAdminOne',
     category: 'Developer Tooling',
+    kind: 'tool',
     description:
       'A shell toolkit that installs and repairs Termux proot Linux distributions — Debian, Kali, Ubuntu, Alpine, Arch and Fedora — with profile launchers and recovery scripts. Written because the setup steps were scattered across forums.',
     tech: ['Shell', 'Termux', 'Linux'],

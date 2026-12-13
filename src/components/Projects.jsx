@@ -6,9 +6,8 @@ import { asset } from '../lib/assets'
 
 const filters = [
   { id: 'all', label: 'ALL BUILDS' },
-  { id: 'core', label: 'CORE' },
-  { id: 'systems', label: 'BUILD LANE' },
-  { id: 'creative', label: 'EARLY LAB' },
+  { id: 'site', label: 'WEBSITES' },
+  { id: 'tool', label: 'TOOLING' },
 ]
 
 const colorFor = (owner) => identities.find((i) => i.id === owner)?.color || '#22d3ee'
@@ -33,7 +32,7 @@ function TiltCard({ children }) {
 export default function Projects() {
   const [filter, setFilter] = useState('all')
   const reduce = useReducedMotion()
-  const shown = filter === 'all' ? projects : projects.filter((p) => p.owner === filter)
+  const shown = filter === 'all' ? projects : projects.filter((p) => p.kind === filter)
 
   return (
     <section id="projects" className="section">
@@ -45,7 +44,7 @@ export default function Projects() {
         note="Four real projects, each with its source and — where it exists — a live site. Filter by lane, then open the build."
       />
 
-      <div className="project-filters" role="group" aria-label="Filter projects by account">
+      <div className="project-filters" role="group" aria-label="Filter projects by type">
         {filters.map((f) => (
           <button
             key={f.id}

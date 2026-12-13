@@ -36,9 +36,10 @@ describe('navigation', () => {
 })
 
 describe('projects', () => {
-  it('has unique titles and source URLs', () => {
+  it('has unique titles, source URLs and valid types', () => {
     expect(new Set(projects.map((p) => p.title)).size).toBe(projects.length)
     expect(new Set(projects.map((p) => p.url)).size).toBe(projects.length)
+    for (const project of projects) expect(['site', 'tool']).toContain(project.kind)
   })
 
   it('credits the account that actually owns each repository', () => {
